@@ -1,9 +1,26 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Dither Blur",
+  title: "Thekiso Mokhele — Hybrid Photography & AI Direction",
   description:
-    "A WebGL carousel where cards ride a helix and dissolve into an ordered dither.",
+    "Cape Town-based visual artist working at the intersection of lens craft and artificial intelligence. Hybrid photography, AI cinema, editorial narratives, gallery editions, and commercial direction.",
+  keywords: [
+    "Thekiso Mokhele",
+    "hybrid photography",
+    "AI art",
+    "Afrofuturism",
+    "Cape Town photographer",
+    "South African visual artist",
+    "Eyeris Media",
+    "WORLDART Gallery",
+  ],
+  openGraph: {
+    title: "Thekiso Mokhele — Hybrid Photography & AI Direction",
+    description:
+      "Visual work at the intersection of lens craft and artificial intelligence.",
+    type: "website",
+    locale: "en_ZA",
+  },
 };
 
 export const viewport = {
@@ -11,13 +28,6 @@ export const viewport = {
   initialScale: 1,
 };
 
-// The carousel is composed for a desktop aspect, and squeezing it into a phone
-// viewport crops the cards rather than rearranging into anything meaningful.
-// Below the breakpoint we hand the browser a fixed layout width so it renders
-// the desktop composition and zooms it to fit. This has to happen before first
-// layout, hence the inline script rather than an effect. Rewriting the layout
-// viewport (as opposed to CSS-scaling the stage) also keeps clientX/clientY in
-// the same coordinate space the drag handling in gl/scene.js already assumes.
 const FORCE_DESKTOP_VIEWPORT = `(function(){try{
 var w=1024;if(screen.width>w)return;
 var m=document.querySelector('meta[name="viewport"]');
@@ -30,6 +40,13 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <script dangerouslySetInnerHTML={{ __html: FORCE_DESKTOP_VIEWPORT }} />
+        <link
+          rel="preload"
+          href="/fonts/GroutpixFlow.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
       </head>
       <body>{children}</body>
     </html>
