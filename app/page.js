@@ -277,6 +277,72 @@ export default function WorkPage({ params }) {
         </div>
       </div>
     </main>
+
+  );
+}
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { CATEGORIES, findCategory } from "../../../gl/config";
+
+export function generateStaticParams() {
+  return CATEGORIES.map((cat) => ({ slug: cat.slug }));
+}
+
+export function generateMetadata({ params }) {
+  const cat = findCategory(params.slug);
+  if (!cat) return { title: "Not Found" };
+  return {
+    title: `${cat.title} — Thekiso Mokhele`,
+    description: cat.description,
+  };
+}
+
+export default function CategoryPage({ params }) {
+  const category = findCategory(params.slug);
+  if (!category) notFound();
+
+  return (
+    <main className="page-scroll bg-black text-white min-h-screen">
+      <nav className="fixed top-6 left-6 right-6 z-20 flex justify-between items-start">
+        <Link href="/" className="block">
+          <h1 className="text-2xl font-bold tracking-tight leading-none main-font">THEKISO</h1>
+          <p className="text-white/50 text-xs mt-1 tracking-widest uppercase main-font">
+            Mokhele — Visual Artist
+          </p>
+        </Link>
+        <div className="flex gap-6">
+          <Link href="/about" className="text-white/70 hover:text-white text-sm tracking-widest uppercase transition-colors main-font">
+            About
+          </Link>
+          <Link href="/contact" className="text-white/70 hover:text-white text-sm tracking-widest uppercase transition-colors main-font">
+            Contact
+          </Link>
+        </div>
+      </nav>
+
+      <div className="max-w-6xl mx-auto px-6 pt-32 pb-24">
+        <p className="text-white/40 text-xs tracking-widest uppercase mb-4 main-font">
+          <Link href="/" className="hover:text-white transition-colors">All Work</Link>
+        </p>
+
+        <h2 className="text-5xl font-bold mb-4 main-font">{category.title}</h2>
+        <p className="text-white/60 text-lg max-w-2xl mb-16 main-font">{category.description}</p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {category.works.map((work) => (
+            <Link key={work.slug} href={`/work/${work.slug}`} className="group block">
+              <div className="w-full aspect-[4/3] bg-neutral-900 mb-4 flex items-center justify-center overflow-hidden">
+                <p className="text-white/20 text-sm group-hover:text-white/40 transition-colors main-font">
+                  Cover placeholder
+                </p>
+              </div>
+              <h3 className="font-bold text-lg group-hover:underline main-font">{work.title}</h3>
+              <p className="text-white/40 text-sm mt-1 main-font">{work.year} — {work.medium}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </main>
   );
 }
 
