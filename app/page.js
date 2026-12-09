@@ -173,3 +173,110 @@ export default function ContactPage() {
     </main>
   );
 }
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { PROJECTS, CATEGORIES, findWork, findCategory } from "../../../gl/config";
+
+export function generateStaticParams() {
+  return PROJECTS.map((work) => ({ slug: work.slug }));
+}
+
+export function generateMetadata({ params }) {
+  const work = findWork(params.slug);
+  if (!work) return { title: "Not Found" };
+  return {
+    title: `${work.title} — Thekiso Mokhele`,
+    description: work.description,
+  };
+}
+
+export default function WorkPage({ params }) {
+  const work = findWork(params.slug);
+  if (!work) notFound();
+
+  const category = findCategory(work.category);
+  const workIndex = PROJECTS.findIndex((p) => p.slug === params.slug);
+  const nextWork = PROJECTS[(workIndex + 1) % PROJECTS.length];
+  const prevWork = PROJECTS[(workIndex - 1 + PROJECTS.length) % PROJECTS.length];
+
+  return (
+    <main className="page-scroll bg-black text-white min-h-screen">
+      <nav className="fixed top-6 left-6 right-6 z-20 flex justify-between items-start mix-blend-difference">
+        <Link href="/" className="block">
+          <h1 className="text-2xl font-bold tracking-tight leading-none main-font">THEKISO</h1>
+        </Link>
+        <div className="flex gap-6">
+          <Link href="/about" className="text-white/70 hover:text-white text-sm tracking-widest uppercase transition-colors main-font">
+            About
+          </Link>
+          <Link href="/contact" className="text-white/70 hover:text-white text-sm tracking-widest uppercase transition-colors main-font">
+            Contact
+          </Link>
+        </div>
+      </nav>
+
+      <div className="fixed bottom-6 left-6 z-20">
+        <Link href="/" className="text-white/50 hover:text-white text-sm tracking-widest uppercase transition-colors main-font">
+          All Work
+        </Link>
+      </div>
+
+      <div className="fixed bottom-6 right-6 z-20 flex gap-6">
+        <Link href={`/work/${prevWork.slug}`} className="text-white/50 hover:text-white text-sm tracking-widest uppercase transition-colors main-font">
+          Prev
+        </Link>
+        <Link href={`/work/${nextWork.slug}`} className="text-white/50 hover:text-white text-sm tracking-widest uppercase transition-colors main-font">
+          Next
+        </Link>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-6 pt-32 pb-32">
+        <p className="text-white/40 text-xs tracking-widest uppercase mb-4 main-font">
+          <Link href={`/category/${category?.slug}`} className="hover:text-white transition-colors">
+            {category?.title}
+          </Link>
+        </p>
+
+        <h2 className="text-5xl font-bold mb-4 leading-tight main-font">{work.title}</h2>
+
+        <div className="flex flex-wrap gap-6 mb-16 text-sm text-white/50 main-font">
+          <span>{work.year}</span>
+          <span>{work.medium}</span>
+          {work.location && <span>{work.location}</span>}
+        </div>
+
+        <div className="w-full aspect-[16/9] bg-neutral-900 mb-4 flex items-center justify-center">
+          <p className="text-white/20 text-sm main-font">Hero image placeholder</p>
+        </div>
+        <p className="text-white/30 text-xs mb-16 main-font">
+          {work.title} — cover image. Replace with final artwork.
+        </p>
+
+        <div className="max-w-2xl mb-20">
+          <p className="text-lg text-white/80 leading-relaxed main-font">{work.description}</p>
+        </div>
+
+        {work.gallery && work.gallery.length > 0 && (
+          <>
+            <h3 className="text-xs tracking-widest uppercase text-white/40 mb-6 main-font">Gallery</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-20">
+              {work.gallery.map((item, i) => (
+                <div key={item} className={`bg-neutral-900 flex items-center justify-center ${i === 0 ? "aspect-[16/9] md:col-span-2" : "aspect-square"}`}>
+                  <p className="text-white/20 text-sm main-font">Image {i + 1} placeholder</p>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        <div className="border-t border-white/10 pt-10">
+          <p className="text-white/50 mb-4 main-font">Interested in commissioning something like this?</p>
+          <Link href="/contact" className="inline-block bg-white text-black px-8 py-3 font-bold tracking-widest uppercase hover:bg-white/90 transition-colors main-font">
+            Get in Touch
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
+}
+
