@@ -95,3 +95,81 @@ export default function AboutPage() {
     </main>
   );
 }
+import Link from "next/link";
+
+export const metadata = {
+  title: "Contact — Thekiso Mokhele",
+  description: "Commission work, brand partnerships, gallery enquiries, and press.",
+};
+
+export default function ContactPage() {
+  return (
+    <main className="page-scroll bg-black text-white min-h-screen">
+      <nav className="fixed top-6 left-6 right-6 z-20 flex justify-between items-start">
+        <Link href="/" className="block">
+          <h1 className="text-2xl font-bold tracking-tight leading-none main-font">THEKISO</h1>
+          <p className="text-white/50 text-xs mt-1 tracking-widest uppercase main-font">
+            Mokhele — Visual Artist
+          </p>
+        </Link>
+        <div className="flex gap-6">
+          <Link href="/about" className="text-white/70 hover:text-white text-sm tracking-widest uppercase transition-colors main-font">
+            About
+          </Link>
+          <Link href="/contact" className="text-white text-sm tracking-widest uppercase main-font">
+            Contact
+          </Link>
+        </div>
+      </nav>
+
+      <div className="max-w-3xl mx-auto px-6 pt-32 pb-24">
+        <h2 className="text-5xl font-bold mb-4 main-font">Get in touch.</h2>
+        <p className="text-white/60 text-lg mb-16 main-font">
+          Commission work, brand partnerships, gallery enquiries, and press.
+        </p>
+
+        <div className="space-y-12">
+          <div>
+            <h3 className="text-xs tracking-widest uppercase text-white/40 mb-2 main-font">Email</h3>
+            <a href="mailto:hello@thekiso.com" className="text-2xl font-bold hover:underline main-font">
+              hello@thekiso.com
+            </a>
+          </div>
+
+          <div>
+            <h3 className="text-xs tracking-widest uppercase text-white/40 mb-4 main-font">Follow</h3>
+            <div className="flex flex-col gap-3">
+              {[
+                { label: "Instagram", href: "https://instagram.com/thekiso" },
+                { label: "Behance", href: "https://behance.net/thekiso" },
+                { label: "Vimeo", href: "https://vimeo.com/thekiso" },
+              ].map(({ label, href }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white text-lg transition-colors main-font">
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-xs tracking-widest uppercase text-white/40 mb-2 main-font">Studio</h3>
+            <p className="text-white/70 text-lg main-font">
+              Cape Town, South Africa
+              <br />
+              <span className="text-white/40">Available for commission worldwide</span>
+            </p>
+          </div>
+
+          <div className="border border-white/10 p-6">
+            <h3 className="text-xs tracking-widest uppercase text-white/40 mb-3 main-font">Gallery</h3>
+            <p className="text-white/70 main-font">
+              Limited-edition prints available through <span className="text-white font-bold">WORLDART Gallery</span>
+              <br />
+              Long Street, Cape Town
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
