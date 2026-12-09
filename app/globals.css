@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Panchang";
-  src: url("/Panchang-Medium.otf") format("opentype");
+  font-family: "Groutpix Flow";
+  src: url("/fonts/GroutpixFlow.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: "Panchang", ui-sans-serif, system-ui, sans-serif;
+  --font-groutpix: "Groutpix Flow", "Rockwell", "Courier Bold", "Bitstream Vera Serif", serif;
+  --font-sans: var(--font-groutpix);
 }
 
 html,
@@ -19,7 +20,7 @@ body {
   overflow: hidden;
   background: #000000;
   overscroll-behavior: none;
-  font-family: "Panchang", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-groutpix), "Rockwell", "Courier Bold", serif;
 }
 
 canvas {
@@ -27,5 +28,10 @@ canvas {
 }
 
 .main-font {
-  font-family: "Panchang";
+  font-family: var(--font-groutpix), "Rockwell", "Courier Bold", serif;
+}
+
+.page-scroll {
+  overflow-y: auto;
+  height: 100vh;
 }
